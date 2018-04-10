@@ -25,7 +25,7 @@ A genesis state `G` is consists of:
 
 1. Observe the Ethereum account state database at `genesisBlock`.
 1. For each account:
-    1. If `getBalance(account) > `balanceThreshold` && len(getCode(account)) == 0` then add the account to `candidateAccounts` array. `// Only user controlled acounts with balance greater than balanceThreshold.`
+    1. If `getBalance(account) > balanceThreshold && len(getCode(account)) == 0` then add the account to `candidateAccounts` array. `// Only user controlled acounts with balance greater than balanceThreshold.`
 1. Sort the `candidateAccounts` array in ascending order of uint value of the account hex address.
 1. Use sorted `candidateAccounts` as ordered leaf nodes of merkle tree construction.
 1. Validate that root of merkle tree == the `genesisRoot` in genesis state.
@@ -45,7 +45,7 @@ A user who wishes to generate token passes in the address of the recipient (it m
 The method should `throw` and revert state if the following validations do not pass:
 
 * tokens were not already generated for this `_recipient`
-* the merkle proof provided validates against the `genesisRoot`
+* the `_merkleProof` provided validates against the `genesisRoot`
 * if the txn sender (the "caller") does not equal the `_recipient`, then make sure `block.number` is greater than or equal to `callerAllocationStartBlock`
 
 **Generation**
