@@ -27,7 +27,7 @@ A genesis state `G` is consists of:
 1. For each account:
     1. If `getBalance(account) > balanceThreshold && len(getCode(account)) == 0` then add the account to `candidateAccounts` array. `// Only user controlled acounts with balance greater than balanceThreshold.`
 1. Sort the `candidateAccounts` array in ascending order of uint value of the account hex address.
-1. Use sorted `candidateAccounts` as ordered leaf nodes of merkle tree construction.
+1. Use sorted `candidateAccounts` as ordered leaf nodes of merkle tree construction. Each leaf node of the Merkle tree is the keccak256 hash of the hex encoded byte representation of a particular address string.
 1. Validate that root of merkle tree == the `genesisRoot` in genesis state.
 
 ## generate() function
